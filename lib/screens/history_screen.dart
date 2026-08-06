@@ -48,10 +48,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
               width: double.infinity,
               height: 55,
               child: OutlinedButton.icon(
-                onPressed: () {
-                  setState(() {
-                    historyService.clearHistory();
-                  });
+                onPressed: ()  {
+                   historyService.clearHistory();
+                  setState(() {});
                 },
                 icon: const Icon(Icons.delete_outline),
                 label: const Text("Clear History"),
