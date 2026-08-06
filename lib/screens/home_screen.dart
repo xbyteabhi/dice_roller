@@ -24,7 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void rollDice() {
     setState(() {
       diceNumber = random.nextInt(6) + 1;
-historyService.addRoll(diceNumber);
+      historyService.addRoll(diceNumber);
     });
   }
 
@@ -36,48 +36,34 @@ historyService.addRoll(diceNumber);
 
   @override
   Widget build(BuildContext context) {
-    return  SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
-          child: Column(
-            children: [
-             const AppHeader(
-                title: "Dice Roller",
-                subtitle: "Roll the dice and test your luck.",
-              ),
- 
-            // PageHeader(
-            //   icon: Icons.history_rounded,
-            //   title: "Roll History",
-            //   subtitle: "View all your previous dice rolls.",
-            // ),
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+        child: Column(
+          children: [
+            const AppHeader(
+              title: "Dice Roller",
+              subtitle: "Roll the dice and test your luck.",
+            ),
 
-            // PageHeader(
-            //   icon: Icons.info_outline_rounded,
-            //   title: "About",
-            //   subtitle: "Learn more about this application.",
-            // ),
+            const SizedBox(height: 30),
 
-              const SizedBox(height: 30),
+            Expanded(child: DiceCard(diceNumber: diceNumber)),
 
-              Expanded(child: DiceCard(diceNumber: diceNumber)),
+            const SizedBox(height: 30),
 
-              const SizedBox(height: 30),
+            RollResult(number: diceNumber),
 
-              RollResult(number: diceNumber),
+            const SizedBox(height: 30),
 
-              const SizedBox(height: 30),
+            PrimaryButton(onTap: rollDice),
 
-              PrimaryButton(onTap: rollDice),
+            const SizedBox(height: 15),
 
-              const SizedBox(height: 15),
-
-              SecondaryButton(onTap: resetDice),
-              
-            ],
-          ),
+            SecondaryButton(onTap: resetDice),
+          ],
         ),
-      
+      ),
     );
   }
 }

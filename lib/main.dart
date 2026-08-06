@@ -1,9 +1,14 @@
 import 'package:dice_roller/screens/main_screen.dart';
+import 'package:dice_roller/services/app_services.dart';
 import 'package:flutter/material.dart';
 
 import 'utils/app_colors.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await historyService.loadHistory();
+
   runApp(const DiceRollerApp());
 }
 
