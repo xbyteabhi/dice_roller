@@ -1,8 +1,8 @@
 import 'package:dice_roller/services/app_services.dart';
-import 'package:dice_roller/widgets/empty_history.dart';
+import 'package:dice_roller/widgets/history/empty_history.dart';
 import 'package:flutter/material.dart';
-import '../widgets/history_card.dart';
-import '../widgets/app_header.dart';
+import '../widgets/history/history_card.dart';
+import '../widgets/common/app_header.dart';
 
 class HistoryScreen extends StatefulWidget {
   final VoidCallback onNavigateHome;
@@ -27,7 +27,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
 
             /// Search / Filter (Future)
-            // SizedBox(height: 50),
+            SizedBox(height: 5),
 
             /// History List from [List<RollHistory>]
             Expanded(
@@ -44,6 +44,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             const SizedBox(height: 16),
 
             /// Clear Button
+            if(!historyService.isEmpty)
             SizedBox(
               width: double.infinity,
               height: 55,
@@ -52,8 +53,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                    historyService.clearHistory();
                   setState(() {});
                 },
-                icon: const Icon(Icons.delete_outline),
-                label: const Text("Clear History"),
+                icon: const Icon(Icons.delete_outline, color: Colors.red,),
+                label: const Text("Clear History", style: TextStyle(
+                  color: Colors.red
+                ),),
               ),
             ),
           ],

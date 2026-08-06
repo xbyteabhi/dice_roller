@@ -1,7 +1,7 @@
-import 'package:dice_roller/widgets/version_text.dart';
+import 'package:dice_roller/widgets/about/version_text.dart';
 import 'package:flutter/material.dart';
 
-import '../utils/app_colors.dart';
+import '../../utils/app_colors.dart';
 
 class AboutAppCard extends StatefulWidget {
   const AboutAppCard({super.key});

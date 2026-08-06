@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../models/github_user.dart';
-import '../services/github_service.dart';
-import '../utils/app_colors.dart';
+import '../../models/github_user.dart';
+import '../../services/github_service.dart';
+import '../../utils/app_colors.dart';
 
 class DeveloperCard extends StatefulWidget {
   const DeveloperCard({super.key});

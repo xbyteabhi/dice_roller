@@ -1,7 +1,7 @@
 import 'package:dice_roller/utils/url_helper.dart';
 import 'package:flutter/material.dart';
 
-import '../utils/app_colors.dart';
+import '../../utils/app_colors.dart';
 import 'social_tile.dart';
 
 class SocialSection extends StatelessWidget {

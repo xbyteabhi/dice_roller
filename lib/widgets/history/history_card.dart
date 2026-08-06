@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../models/roll_history.dart';
-import '../utils/app_colors.dart';
+import '../../models/roll_history.dart';
+import '../../utils/app_colors.dart';
 
 class HistoryCard extends StatelessWidget {
   final RollHistory roll;
@@ -68,9 +68,6 @@ class HistoryCard extends StatelessWidget {
                     const SizedBox(width: 6),
 
                     Text(
-                      // "$day • $time",
-                      // "${roll.rolledAt}",
-                      // DateFormat.Hms().format(roll.rolledAt),
                       DateFormat.yMd().add_Hm().format(roll.rolledAt),
                       style: const TextStyle(
                         fontSize: 14,
