@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/about_app_card.dart';
-import '../widgets/app_header.dart';
-import '../widgets/developer_card.dart';
-import '../widgets/features_section.dart';
-import '../widgets/footer_section.dart';
-import '../widgets/social_section.dart';
+import '../widgets/about/about_app_card.dart';
+import '../widgets/common/app_header.dart';
+import '../widgets/about/developer_card.dart';
+import '../widgets/about/features_section.dart';
+import '../widgets/about/footer_section.dart';
+import '../widgets/about/social_section.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});

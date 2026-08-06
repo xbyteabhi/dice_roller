@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../utils/app_colors.dart';
+import '../../utils/app_colors.dart';
 
 class DiceCard extends StatelessWidget {
   final int diceNumber;
@@ -28,11 +28,16 @@ class DiceCard extends StatelessWidget {
       ),
       child: Center(
         child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 350),
+          duration: Duration(milliseconds: 250),
           transitionBuilder: (child, animation) {
-            return ScaleTransition(
-              scale: animation,
-              child: FadeTransition(opacity: animation, child: child),
+            return 
+            // RotationTransition(
+            //   turns: Tween(begin: -0.08, end: 0.0,).animate(animation),
+            //   child:
+               ScaleTransition(
+                scale: Tween<double>(begin: 0.7, end: 1.0).animate(animation),
+                child: FadeTransition(opacity: animation, child: child),
+              // ),
             );
           },
 
@@ -44,31 +49,6 @@ class DiceCard extends StatelessWidget {
           ),
 
           // child: const FlutterLogo(size: 150),
-
-          // child: Image(
-          //   image: const AssetImage('assets/images/image1.png'),
-          //   errorBuilder: (context, error, stackTrace) {
-          //     debugPrint('ERROR: $error');
-          //     return Text(error.toString());
-          //   },
-          // ),
-
-// child: Column(
-//             mainAxisAlignment: MainAxisAlignment.center,
-//             children: [
-//               Text(
-//                 "diceNumber = $diceNumber",
-//                 style: const TextStyle(fontSize: 24),
-//               ),
-//               const SizedBox(height: 20),
-//               Image.asset(
-//                 "assets/images/image$diceNumber.png",
-//                 errorBuilder: (context, error, stackTrace) {
-//                   return Text(error.toString());
-//                 },
-//               ),
-//             ],
-//           )
 
         ),
       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/bottom_nav_bar.dart';
+import '../widgets/common/bottom_nav_bar.dart';
 import 'about_screen.dart';
 import 'history_screen.dart';
 import 'home_screen.dart';
@@ -33,7 +33,7 @@ class _MainScreenState extends State<MainScreen> {
       body: IndexedStack(index: currentIndex, children: screens),
 
       bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 3),
         child: BottomNavBar(
           currentIndex: currentIndex,
           onTap: (index) {
